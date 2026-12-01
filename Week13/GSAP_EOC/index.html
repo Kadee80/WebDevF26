@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello GSAP Tweens</title>
+
+    <style type="text/css" media="screen">
+      #sb {
+        position: absolute;
+        top: 700px;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="./img/soccer-ball.png" id="sb" />
+    <!-- 5 basketballs to bounce -->
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+    <img src="./img/basket-ball.png" class="bball" />
+
+    <!-- Load GSAP core library at the bottom of our body tag -->
+    <!--
+      Older free without subscription versions
+      https://github.com/greensock/GSAP
+    -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.5/gsap.min.js"></script>
+    <!-- Our Script using GSAP Library Functions -->
+    <script type="text/javascript">
+      // use GSAPs tweens to animate our soccer ball, rotate and scale it over time
+      // gsap.to(thingToAnimate,optional duration , {options Object} )
+      const sb = document.querySelector('#sb')
+      gsap.to(sb, {
+        duration: 2,
+        delay: 1,
+        x: 800,
+        y: -500,
+        rotation: 720,
+        scale: 0.5,
+        ease: 'elastic.out',
+      })
+
+      // now we will grab the basketballs and bounce them one by one, we will use
+      // GSAPs querySelector function to grab each item
+      gsap.to('.bball', {
+        duration: 1,
+        delay: 3,
+        y: 500,
+        rotation: 360,
+        ease: 'bounce.out',
+        stagger: {
+          each: 0.5,
+        },
+      })
+
+      // GSAP even allows a callback function when th animation completes
+      function imDone() {
+        alert('I am done')
+      }
+
+      // fade out our soccer and bballs
+      gsap.to('#sb, .bball', {
+        duration: 5,
+        opacity: 0,
+        delay: 6, // guessing here because our animations are all chaining together
+        onComplete: imDone,
+      })
+    </script>
+  </body>
+</html>
