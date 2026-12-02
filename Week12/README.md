@@ -27,8 +27,8 @@ Laptops closed. Pay attention and respect to your classmates.
 
 <!-- Presentation order is generated in class and pasted here. -->
 
-We will use whatever time is left after presentations on the Bootstrap grid.
-Maps move to Week 13.
+We will use whatever time is left after presentations on your final projects.
+Bootstrap is now Week 15.
 
 ## Bring to Thursday
 

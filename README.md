@@ -101,3 +101,4 @@ cp -R WeekNN/SomeTopic/StarterFiles ~/your-hw-repo/WeekNN/
 | 12 | JavaScript objects (self-guided), final project proposals |
 | 13 | JSON, and fetching data from an API |
 | 14 | GSAP: tweens, timelines, ScrollTo & ScrollTrigger |
+| 15 | Bootstrap grid & components, final presentations |

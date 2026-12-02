@@ -29,16 +29,16 @@ read one. The new part is the waiting.
 
 ## Homework
 
-[HW.md](HW.md). It has not changed: **final project presentations and
-documentation are next week**, and that is the deadline that matters. The API
-practice at the end of Tuesday's notes is optional, and worth doing if your
+[HW.md](HW.md). **Final project presentations are Thursday 10 December**, and
+everything is due Friday 18 December. That is the deadline that matters. The
+API practice at the end of Tuesday's notes is optional, and worth doing if your
 final project needs data from anywhere.
 
-## Also in this folder
+## Where the GSAP material went
 
-`Boostrap_Gallery/`, `GSAP/`, `GSAP_ScrollTrigger/` and `GSAP_ScrollTo/` are
-written and not on this week's schedule. They are reference material if you
-want them for a final project, and some of them may turn up in Week 14.
+We started GSAP at the end of this week, but all of it now lives in
+[Week 14](../Week14/README.md), including the starter and end-of-class files.
+Look there rather than here.
 
 ---
 

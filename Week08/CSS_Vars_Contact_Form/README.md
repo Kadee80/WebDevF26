@@ -16,7 +16,7 @@ midterm:
 3. **FormSpree** so the form actually sends, and **GitHub Pages** so the page
    is actually online
 
-Stuck? Read the error first, then [TROUBLESHOOTING.md](../../../TROUBLESHOOTING.md).
+Stuck? Read the error first, then [TROUBLESHOOTING.md](../../TROUBLESHOOTING.md).
 
 ---
 

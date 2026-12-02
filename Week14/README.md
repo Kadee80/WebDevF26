@@ -4,9 +4,8 @@ Two classes of animation, and the last new material of the semester.
 
 ## Class notes
 
-- **Tuesday:** [GSAP: animating with JavaScript](../Week13/GSAP/README.md).
-  Tweens, eases, staggers and timelines. *(The notes live in the Week 13 folder
-  with the examples. The class moved, the file did not.)*
+- **Tuesday:** [GSAP: animating with JavaScript](GSAP/README.md). Tweens,
+  eases, staggers and timelines.
 - **Thursday:** [ScrollTo](GSAP_ScrollTo/README.md) and
   [ScrollTrigger](GSAP_ScrollTrigger/README.md). Scrolling the page smoothly,
   and animating because of the scroll.
@@ -54,16 +53,15 @@ file.
 
 ## Also in this folder
 
-Reference material, not on this week's schedule:
+- `StarterGSAP/`: where Tuesday began.
+- `GSAP_EOC/`: where Tuesday ended. The code we wrote together, including the
+  ScrollTrigger file.
+- `GSAP_Splash/`, `GSAP_FlyingGoats/`: two older GSAP demos, not on the
+  schedule. They are written in jQuery and GSAP version 2 syntax (`TweenMax`,
+  `Power2.easeIn`), which still runs but is not how you would write it today.
+  Worth a look for the effects, not for the code style.
 
-- `Boostrap_Gallery/`: Bootstrap layouts and grids, with notes.
-  `Bootstrap_Components/` is the follow-on and has no written notes yet.
-- `GSAP_Splash/`, `GSAP_FlyingGoats/`: two older GSAP demos. They are written
-  in jQuery and GSAP version 2 syntax (`TweenMax`, `Power2.easeIn`), which
-  still runs but is not how you would write it today. Worth a look for the
-  effects, not for the code style.
-- `JQ_MixItUp/`: a jQuery filtering plugin.
-- `CSS_SPECIFICITY.md`: still the answer to "why is my CSS not applying".
+The Bootstrap material has moved to [Week 15](../Week15/README.md).
 
 ---
 
