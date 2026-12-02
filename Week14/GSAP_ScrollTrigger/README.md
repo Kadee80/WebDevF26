@@ -21,7 +21,11 @@ is a short argument at the end about restraint that is part of the lesson.
 gsap.registerPlugin(ScrollTrigger)
 ```
 
-Same rule as last hour: no `registerPlugin`, no error, nothing happens.
+Same as last hour: with plain script tags the plugin registers itself, so this
+line is optional here and required the moment you move to a build tool. Keep
+writing it, because it also fails better. If the plugin file does not load, a
+page with `registerPlugin` stops at once with `ScrollTrigger is not defined`.
+Without it you get silence, or a flood of errors, depending on the plugin.
 
 ## The sentence this class is about
 
@@ -196,8 +200,8 @@ why?** I am marking the restraint as much as the code.
 
 | What you see | Almost always |
 |---|---|
-| Nothing happens, no error | `gsap.registerPlugin(ScrollTrigger)` is missing |
-| `ScrollTrigger is not defined` | plugin script tag missing or below your code |
+| `ScrollTrigger is not defined` | the plugin script tag is missing or below your code |
+| Nothing happens, no error | your selector matches nothing, or the trigger element has no height |
 | Everything animates at once on load | your trigger is the wrong element, probably a wrapper that covers the whole page |
 | It fires at the wrong moment | turn on `markers: true` and look |
 | Content is permanently invisible | a `from` animation that never fired, usually because the trigger never reached its start |

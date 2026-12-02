@@ -10,23 +10,38 @@ you can see where you went.
 
 ## Adding the plugin
 
-GSAP's core is one file. Anything beyond the core is a plugin, which is a
-second script tag plus one line of registration:
+GSAP's core is one file. Anything beyond the core is a plugin, which means a
+second script tag:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
 ```
 
+You will also see this line in nearly every GSAP example online:
+
 ```js
 gsap.registerPlugin(ScrollToPlugin)
 ```
 
-**Forgetting `registerPlugin` is the number one problem with every GSAP
-plugin.** The script loads, no error appears, and the animation simply does
-nothing. If a plugin seems to be ignored, check that line first.
+**Loaded this way, with plain script tags, you do not need it.** The plugin
+registers itself as it loads. Our elevator example never calls it, and it
+works fine.
 
-(All of this is free now. There is nothing to buy.)
+Write it anyway, for two real reasons.
+
+**It is required as soon as you use a build tool.** In a Vite or React project
+you `import` the plugin, and if nothing in your code mentions it by name the
+bundler decides it is unused and throws it away. `registerPlugin` is the
+mention that keeps it alive.
+
+**And it fails better.** If the plugin file does not load, a page with
+`registerPlugin` stops at once with `ScrollToPlugin is not defined`, which
+tells you exactly what is wrong. Without it, GSAP tries to animate a property
+it does not recognise and the console fills with hundreds of copies of a much
+less useful error, one per frame.
+
+(All of GSAP is free now. There is nothing to buy.)
 
 ## The sentence this class is about
 
@@ -96,50 +111,122 @@ at `1` with `'power2.inOut'` and decide which one you would ship.
 
 ---
 
-## 4. The shortcut the example does not use
+## 4. Breaking it on purpose
 
-All of that measuring is optional. ScrollToPlugin will take a **selector**:
+The elevator works. Now watch it stop working, without touching the code.
+
+1. Click floor 3. It goes to floor 3.
+2. **Scroll down the page by hand, then reload.**
+3. Click floor 1.
+
+You land on the wrong floor. Check in the console:
+
+```js
+document.querySelector('#floor1Btn').dataset.scrollpos
+```
+
+It says 2140, when floor 1 really starts at 4140. Check floor 5 and you get a
+negative number.
+
+### Why
+
+```js
+document.querySelector('#floor1Panel').getClientRects()[0].top
+```
+
+`getClientRects()` and `getBoundingClientRect()` return **viewport**
+coordinates. `.top` means "how far below the top of the window is this element
+right now", and that answer changes every time you scroll.
+
+`scrollTo` wants a **document** position: how far down the whole page to go.
+Those are two different coordinate systems, and this code hands one to
+something expecting the other.
+
+Try it. Scroll down 1000 pixels, run that line again, and you get an answer
+1000 smaller for an element that has not moved.
+
+### So why has it always worked
+
+The measuring happens inside `DOMContentLoaded`, which fires once, at load,
+while the page is at the top. **At scroll position zero the two coordinate
+systems give the same number.** The bug has been there the whole time. The one
+moment this code runs is the one moment it cannot be wrong.
+
+Reloading while scrolled is enough to ruin that, because the browser puts you
+back where you were before your code measures anything.
+
+> A deep link does *not* break it, which is worth knowing because it is the
+> obvious guess. Loading `index.html#floor1Panel` still measures correctly,
+> because the browser jumps to the fragment **after** `DOMContentLoaded` has
+> already run.
+
+## 5. The refactor
+
+Two fixes. The second is the real one.
+
+**The small fix** leaves the structure alone and corrects the arithmetic:
+
+```js
+element.getBoundingClientRect().top + window.scrollY
+```
+
+Viewport position, plus how far the page is already scrolled, equals document
+position. Correct whenever it runs.
+
+**The real fix is to stop storing positions at all.** ScrollToPlugin takes a
+selector:
 
 ```js
 gsap.to(window, {duration: 1, scrollTo: '#floor3Panel'})
 ```
 
-And if you have a fixed header covering the top of the page, you can hold it
-clear:
+It works the position out at the moment of the click. Nothing is stored, so
+nothing can be stale.
 
-```js
-gsap.to(window, {duration: 1, scrollTo: {y: '#floor3Panel', offsetY: 80}})
+Which means each button only has to know which floor it points at, and you
+already know how to do that from the FAQ accordion in Week 10:
+
+```html
+<li id="floor3Btn" data-target="#floor3Panel">3</li>
 ```
 
-Both of these work out the position **at the moment you click**, which is the
-important difference. The measuring version works out positions **once, at
-load**, and then trusts them forever.
+```js
+navButtons.forEach((btn) => {
+  btn.addEventListener('click', function () {
+    gsap.to(window, {
+      duration: 1,
+      scrollTo: this.dataset.target,
+      ease: 'power2.inOut',
+    })
+  })
+})
+```
 
-### Which leads to today's question
+**That is the whole thing.** Five `getElementById` lines, five `setAttribute`
+blocks and the old click handler all disappear: 53 lines of code down to 27.
+It survives the reload test, and it is shorter to read.
 
-`getClientRects()[0].top` gives a position **relative to the top of the
-window**, not to the top of the page. The elevator gets away with it because
-that code runs at load, when the page happens to be at the top, so the two
-numbers are the same.
+If you have a fixed header covering the top of the page:
 
-Scroll the page down 1000 pixels and measure floor 1 again and you get a
-number 1000 smaller. The same element, a different answer.
+```js
+scrollTo: {y: this.dataset.target, offsetY: 80}
+```
 
-- [ ] **Try it.** Open the console on the finished example, scroll down a bit,
-      and run that same `getClientRects()[0].top` line. Then run
-      `document.querySelector('#floor1Panel').getBoundingClientRect().top + window.scrollY`
-      and compare.
-- [ ] **Then say when the elevator would break**, in a comment. There is a real
-      answer and it is not "if you resize the window", because the floors have
-      fixed heights.
+### The question to take away
+
+Not "what was the bug" but **"which coordinate system is this number in?"**
+
+Every confusing answer you ever get out of `getBoundingClientRect` is that
+question. You now have a story attached to it.
 
 ## In class
 
-- [ ] Get the plugin registered and one button scrolling.
+- [ ] Get one button scrolling.
 - [ ] Change the duration and the ease, and pick the pair you would actually
       ship.
-- [ ] Rewrite one button to use `scrollTo: '#floorNPanel'` and delete its
-      measuring code.
+- [ ] Break it: scroll, reload, click. Then find the stored number in the
+      console and say why it is wrong.
+- [ ] Do the refactor with me, and watch half the file go.
 
 ## On your own
 
@@ -156,8 +243,8 @@ Put a smooth scroll on your final project's nav.
 
 | What you see | Almost always |
 |---|---|
-| Nothing happens, no error | `gsap.registerPlugin(ScrollToPlugin)` is missing |
-| `ScrollToPlugin is not defined` | the plugin script tag is missing or below your code |
+| Hundreds of `not of type 'ScrollToOptions'` errors | the plugin script tag is missing, so GSAP does not know what `scrollTo` means |
+| `ScrollToPlugin is not defined` | the plugin script tag is missing or below your code, and `registerPlugin` caught it for you |
 | It scrolls to the wrong place | stored positions measured while the page was not at the top |
 | It scrolls somewhere ridiculous | the data attribute came back as a string that is not a number. `console.log` it |
 | The heading hides under my header | you want `scrollTo: {y: target, offsetY: 80}` |
