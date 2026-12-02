@@ -142,7 +142,7 @@
       //part 2 - scrollspy - toggle '.is-active' on the nav link whose section is in view
       gsap.utils.toArray('section[id]').forEach((section) => {
         const link = document.querySelector(
-          `.spy-nav a[data-spy-link]="${section.id}"`
+          `.spy-nav a[data-spy-link="${section.id}"]`
         )
 
         if (!link) return
