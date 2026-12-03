@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Elevator Scrolling Example</title>
+    <style type="text/css" media="screen">
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin-top: 40px;
+        padding-top: 100px;
+        color: white;
+        background-color: rgb(24, 19, 19);
+      }
+
+      #main {
+        margin: 0 auto;
+        width: 800px;
+      }
+
+      section {
+        padding: 20px 0 80px 0;
+        height: 100vh;
+      }
+
+      section h2 {
+        font-size: 48px;
+        border-bottom: 2px solid #ccc;
+        padding-bottom: 20px;
+      }
+
+      ul {
+        position: fixed;
+        top: 40%;
+        right: 0;
+        list-style-type: none;
+      }
+
+      li {
+        width: 50px;
+        padding: 10px;
+        margin-bottom: 1px;
+        color: #ccc;
+        border-left: 10px solid #ccc;
+        cursor: pointer;
+        transition: all 0.5s;
+      }
+
+      .active {
+        color: #fff;
+        border-left: 20px solid #fff;
+        line-height: 30px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- elevator buttons -->
+    <ul>
+      <li id="floor5Btn" data-target="#floor5Panel">5</li>
+      <li id="floor4Btn" data-target="#floor4Panel">4</li>
+      <li id="floor3Btn" data-target="#floor3Panel">3</li>
+      <li id="floor2Btn" data-target="#floor2Panel">2</li>
+      <li id="floor1Btn" data-target="#floor1Panel">1</li>
+    </ul>
+
+    <!-- floors -->
+    <div id="main">
+      <section id="floor5Panel">
+        <h2>Floor 5</h2>
+      </section>
+
+      <section id="floor4Panel">
+        <h2>Floor 4</h2>
+      </section>
+
+      <section id="floor3Panel">
+        <h2>Floor 3</h2>
+      </section>
+
+      <section id="floor2Panel">
+        <h2>Floor 2</h2>
+      </section>
+
+      <section id="floor1Panel">
+        <h2>Floor 1</h2>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
+    <script>
+      // this line is not needed when you load the plugin script manually like we did above
+      // most examples online will show this step
+      // gsap.registerPlugin(ScrollToPlugin)
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const floor1Btn = document.getElementById('floor1Btn')
+        const floor2Btn = document.getElementById('floor2Btn')
+        const floor3Btn = document.getElementById('floor3Btn')
+        const floor4Btn = document.getElementById('floor4Btn')
+        const floor5Btn = document.getElementById('floor5Btn')
+
+        const floor1Panel = document.getElementById('floor1Panel')
+        const floor2Panel = document.getElementById('floor2Panel')
+        const floor3Panel = document.getElementById('floor3Panel')
+        const floor4Panel = document.getElementById('floor4Panel')
+        const floor5Panel = document.getElementById('floor5Panel')
+
+        let navButtons = document.getElementsByTagName('LI')
+        // this returns a HTML Collection aka JS version with extra junk we dont need
+        console.log(navButtons)
+        // convert to a real array using the util function
+        navButtons = gsap.utils.toArray(navButtons)
+        // now its an array and we can use methods like forEach now
+        console.log(navButtons)
+
+        // loop through our buttons and add a hover animation
+        navButtons.forEach((button) => {
+          button.addEventListener('mouseenter', function () {
+            // to gain access wto THIS we need to use the function keyword for our anonymous callback function
+            // we dont want to animate every button on hover, just THIS one I hovered on
+            gsap.to(this, {className: 'active', duration: 1})
+          })
+        })
+
+        // loop through our buttons and add a hover animation
+        navButtons.forEach((button) => {
+          button.addEventListener('mouseleave', function () {
+            // to gain access wto THIS we need to use the function keyword for our anonymous callback function
+            // we dont want to animate every button on hover, just THIS one I hovered on
+            gsap.to(this, {className: '', duration: 1})
+          })
+        })
+
+        // the REAL fix is to stop storing the values all together!
+        navButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            gsap.to(window, {
+              duration: 1,
+              scrollTo: this.dataset.target,
+              ease: 'power2.inOut',
+            })
+          })
+        })
+      })
+    </script>
+  </body>
+</html>

@@ -86,6 +86,85 @@
       </section>
     </div>
 
-    <script></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollToPlugin.min.js"></script>
+    <script>
+      // this line is not needed when you load the plugin script manually like we did above
+      // most examples online will show this step
+      // gsap.registerPlugin(ScrollToPlugin)
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const floor1Btn = document.getElementById('floor1Btn')
+        const floor2Btn = document.getElementById('floor2Btn')
+        const floor3Btn = document.getElementById('floor3Btn')
+        const floor4Btn = document.getElementById('floor4Btn')
+        const floor5Btn = document.getElementById('floor5Btn')
+
+        const floor1Panel = document.getElementById('floor1Panel')
+        const floor2Panel = document.getElementById('floor2Panel')
+        const floor3Panel = document.getElementById('floor3Panel')
+        const floor4Panel = document.getElementById('floor4Panel')
+        const floor5Panel = document.getElementById('floor5Panel')
+
+        let navButtons = document.getElementsByTagName('LI')
+        // this returns a HTML Collection aka JS version with extra junk we dont need
+        console.log(navButtons)
+        // convert to a real array using the util function
+        navButtons = gsap.utils.toArray(navButtons)
+        // now its an array and we can use methods like forEach now
+        console.log(navButtons)
+
+        // loop through our buttons and add a hover animation
+        navButtons.forEach((button) => {
+          button.addEventListener('mouseenter', function () {
+            // to gain access wto THIS we need to use the function keyword for our anonymous callback function
+            // we dont want to animate every button on hover, just THIS one I hovered on
+            gsap.to(this, {className: 'active', duration: 1})
+          })
+        })
+
+        // loop through our buttons and add a hover animation
+        navButtons.forEach((button) => {
+          button.addEventListener('mouseleave', function () {
+            // to gain access wto THIS we need to use the function keyword for our anonymous callback function
+            // we dont want to animate every button on hover, just THIS one I hovered on
+            gsap.to(this, {className: '', duration: 1})
+          })
+        })
+
+        // measure the floors, assign the pixel value as a data-attribute to each section/floor button
+        floor1Btn.setAttribute(
+          'data-scroll-pos',
+          // document.querySelector('#floor1Panel').getClientRects()[0].top
+          document.querySelector('#floor1Panel').getBoundingClientRect().top
+        )
+        floor2Btn.setAttribute(
+          'data-scroll-pos',
+          document.querySelector('#floor2Panel').getBoundingClientRect().top
+        )
+        floor3Btn.setAttribute(
+          'data-scroll-pos',
+          document.querySelector('#floor3Panel').getBoundingClientRect().top
+        )
+        floor4Btn.setAttribute(
+          'data-scroll-pos',
+          document.querySelector('#floor4Panel').getBoundingClientRect().top
+        )
+        floor5Btn.setAttribute(
+          'data-scroll-pos',
+          document.querySelector('#floor5Panel').getBoundingClientRect().top
+        )
+
+        navButtons.forEach((btn) => {
+          btn.addEventListener('click', function () {
+            // get the data value out of our custom attribute and scroll to it
+            const myScrollPos = this.getAttribute('data-scroll-pos')
+            gsap.to(window, 3, {scrollTo: myScrollPos, ease: 'elastic.out'})
+          })
+        })
+
+        // the REAL fix is to stop storing the values alltogether!
+      })
+    </script>
   </body>
 </html>
